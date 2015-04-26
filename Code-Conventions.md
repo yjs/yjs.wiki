@@ -13,7 +13,7 @@ All variables are written in underscore_case. In order to distinguish a common o
 Of course, Javascript has no support for classes in the classic sense. But we say that functions that are supposed to create new objects, are classes. Classes are named in CamelCase. Furthermore, a class that realizes a shared object is supposed to live on the `Y` object (e.g. Y.Xml).
 
 **Methods**  
-Functions, that are properties of objects, are named in camelCase. 
+Functions, that are properties of objects, are named in camelCase. Private properties are prefixed with an underscore
 
 **Repositories & Bower & NPM**  
 An implementation that realizes XML as a shared type is called y-xml. For repositories, and NPM/Bower modules it applies that they are written lower case, without delimiters (except for the dash after the y). Therefore, the rich text implementation is named y-richtext, not y-rich-text.
