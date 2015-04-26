@@ -18,23 +18,27 @@ It is sometimes hard to distinguish between data structure, and data type. But w
 ##### ListManager
 Manages list structures. The Y.List is actually a ListManager with some extra functionality. You can insert any serializable Object, or custom type in the ListManager. The inserted element is hold by an *Insertion* which has a predecessor and successor. Furthermore, you can address elements also by its position in the list. Since a ListManager can contain other ListManagers (even a reference to itself), you can create trees and graphs with it as well!
 
-* .insert(position, contents) - Insert a set of content at a position. This expects that contents is an array of content. NOTE: In the Y.List, `insert` expects only a *single* element!
-* .push(content) - Insert content at the end of the list
-* .delete(position, length) - Delete content. The *length* parameter is optional and defaults to 1
-* .val() - Retrieve all content as an Array Object
-* .val(position) - Retrieve content from a position
-* .observe(f) - The observer is called whenever something on this list changed. (throws insert, and delete events)
-* .unobserve(f) - Delete an observer
+Method                       | Description
+---------------------------- | -----------
+.insert(position,contents)   | Insert a set of content at a position. This expects that contents is an array of content. NOTE: In the Y.List, `insert` expects only a *single* element!
+.push(content)               | Insert content at the end of the list
+.delete(position,length)     | Delete content. The *length* parameter is optional and defaults to 1
+.val()                       | Retrieve all content as an Array Object
+.val(position)               | Retrieve content from a position
+.observe(f)                  | The observer is called whenever something on this list changed. (throws insert, and delete events)
+.unobserve(f)                | Delete an observer
 
 ##### MapManager
 A MapManager is like a Javascript Object. The Y.Object actually provides the same functionality as the MapManager. It is a key/value store on which you can put any serializable Object, or custom type. If two or more users set a value with the same key, then only one value will prevail. Therefore, the MapManager also provides some semantics for Replacement functionality.
 
-* .val() - Retrieve all properties of this type as a JSON Object
-* .val(name) - Retrieve the value of a property
-* .val(name, value) - Set/update a property.
-* .delete(name) - Delete a property
-* .observe(observer) - The `observer` is called whenever something on this object changes. Throws *add*, *update*, and *delete* events
-* .unobserve(f) - Delete an observer
+Method | Description
+------ | -----------
+.val() | Retrieve all properties of this type as a JSON Object
+.val(name) | Retrieve the value of a property
+.val(name, value) | Set/update a property.
+.delete(name) | Delete a property
+.observe(observer) | The `observer` is called whenever something on this object changes. Throws *add*, *update*, and *delete* events
+.unobserve(f) | Delete an observer
 
 ##### Complexity
 Every operation on the operations is executed in constant time, and will create one message that is propagated to the other users.
@@ -42,7 +46,7 @@ Every operation on the operations is executed in constant time, and will create 
 ### Create a Custom Type
 The Javascript world came up with several approaches on how to create classes. I strongly recommend to create custom types with a function as a constructor, and methods added via the prototype. E.g. like this:
 
-```
+```javascript
 // Function as a constructor
 function MyCustomType(){
 }
@@ -58,12 +62,15 @@ custom_type = new MyCustomType()
 
 A custom type must have the following properties
 
-* _name - Defines the name of your custom type. Furthermore, Yjs expects that you save your custom type on the Y Object with this keyname. E.g. Y[_name] = MyCustomType
-* _getModel(Y, Operations) - A custom type is modelled by an operation (i.e. the Map-/ListManager). Yjs expects an instantiated, and executed operation here. The MapManager, and the ListManager are stored on the Operations object. `Y` is the currently used Y object (you don't have it on global scope if you use Yjs as a NodeJs module)
-* _setModel(operation) - Yjs sets an model here. Yjs expects that you save the model as `this._model`. You may want to initialize your type, or set your observers here.
-* There are two parties who can instantiate (with the *new* keyword) a custom type: Either Yjs, when it receives a message from another collaborator, or you. You probably already read how to instantiate a custom type
+Property | Description
+-------- | -----------
+._name | Defines the name of your custom type. Furthermore, Yjs expects that you save your custom type on the Y Object with this keyname. E.g. `Y[_name] = MyCustomType`
+._getModel(Y,Operations) | A custom type is modelled by an operation (i.e. the Map-/ListManager). Yjs expects an instantiated, and executed operation here. The MapManager, and the ListManager are stored on the Operations object. `Y` is the currently used Y object (you don't have it on global scope if you use Yjs as a NodeJs module)
+._setModel(operation) | Yjs sets an model here. Yjs expects that you save the model as `this._model`. You may want to initialize your type, or set your observers here.
 
-```
+There are two parties who can instantiate (with the *new* keyword) a custom type: Either Yjs, when it receives a message from another collaborator, or you. You probably already read how to instantiate a custom type
+
+```javascript
 // create an instance
 var my_type = new Y.MyCustomType(1, 2, 3, "more parameters");
 
@@ -75,14 +82,14 @@ y.val("my_type",my_type);
 
 When Yjs instantiates a custom type, it will create it with no parameters. It is important, that your custom type does not expect parameters in the constructor! But if you really need to throw an error, when a user sets no parameters, you can throw them in the `_setModel` method (this will only be called if the user create the custom type)
 
-```
+```javascript
 new Y.MyCustomType()._setModel(received_model)
 ```
 
 ### Example
 So lets create a basic Y.List type
 
-```
+```javascript
 /*
   Manage list data with this shareable list type.
   You can insert and delete arbitrary objects
