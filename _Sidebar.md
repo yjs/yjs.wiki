@@ -1,1 +1,0 @@
-Please note the [[Code Conventions|Code Conventions]]
