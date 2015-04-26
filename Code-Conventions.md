@@ -1,4 +1,3 @@
-# Code Conventions
 The following code conventions apply for all the repositories in the y-js organization.
 
 ## Spaces
