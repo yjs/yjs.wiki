@@ -5,10 +5,10 @@ In this article I'll explain how you can create your own connector. You can use 
 ## Choose a Sync Method
 There are two ways how your clients can synchronize with each other. The XMPP connector actually supports both sync methods. But it is totally fine if you only choose one of them:
 
-### SyncAll Sync Method
+**SyncAll Sync Method**  
 This sync method originates from the original WebRTC connector. Everyone synchronizes with each other: Right after the connection is created, the peers exchange a state vector, and then send all the remaining Operations to the other users. After that, the connector only has to make sure that all sent operations reach all the other peers. I got feedback that this is the prefferred method to use, because there is no set-up involved when using a connector that implements this sync method. This method is fine and efficient for small networks, but is not well suited for a lot of users.
 
-### Master-Slave Sync Method
+**Master-Slave Sync Method**  
 Here, we have one or several *master* clients online that serve as the endpoint for the syncing process of the *slaves*. Therefore, you only have to sync once, even if there are thousands of users online. Still, operations can be published p2p (they don't have to go through the master-client). But you have to make sure that the master client(s) have a high uptime. They should not leave the session while a user syncs with it. If you want to implement a nodejs server, that runs on your server/cloud to preserve the state of the shared document, this method is a very good choice.
 
 ### Implement a Connector
@@ -16,13 +16,13 @@ When you decided which method to use, you can start to implement it.
 
 ### Initializing the Connector
 As you probably know, you initialize an instance of Y like this:
-```
+```javascript
   var y = new Y(connector)
 ```
 
 We say, that the connector is now bound to Y. This process involves copying all the properties of the [ConnectorClass](https://github.com/y-js/yjs/blob/master/lib/ConnectorClass.coffee) to the `connector`. At some point you have to *initialize* the connector with the chosen sync method, the *role*, and a unique *user_id*. You can do this at any moment, even after the user created properties on the shared document.
 
-```
+```javascript
 // call this when the communication protocol is completely set up
 // and is ready to propagate messages
 var when_bound_to_y = function(){
@@ -53,7 +53,7 @@ Whenever a user joins or leaves a session, you have to notify the connector clas
 
 Let the `protocol` variable be some communication protocol that supports events.
 
-```
+```javascript
 protocol.on("userJoinedSession", function(user){
   // a new user joined the session.
   // Notify the connector class, if the connector
@@ -66,7 +66,7 @@ protocol.on("userJoinedSession", function(user){
 });
 ```
 
-```
+```javascript
 protocol.on("userLeftSession", function(user){
   // a user left the session.
   // Notify the connector class, if the connector
@@ -83,7 +83,7 @@ You must specify how to *send*, *broadcast*, and how to *receive* messages. A me
 
 ##### 1. How to send a message to a specific user
 
-```
+```javascript
 connector.send = function(user_id, message){
   protocol.send(user_id, JSON.stringify(message));
 }
@@ -93,7 +93,7 @@ connector.send = function(user_id, message){
 
 Maybe your protocol supports broadcasting. Otherwise you could send the message to all users directly too.
 
-```
+```javascript
 connector.broadcast = function(message){
   protocol.broadcast(JSON.stringify(message));
 }
@@ -103,7 +103,7 @@ connector.broadcast = function(message){
 
 You have to check if the connector is already initialized, otherwise the `receiveMessage` method may not exist yet!
 
-```
+```javascript
 protocol.on("message", function(message){
   // The client received a message
   // Check if the connector is already initialized,
