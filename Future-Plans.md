@@ -1,7 +1,7 @@
 
 ##Current Release (0.5)
 
-- [x] Re-implemented XML as a custom type
+- [x] Publish all existing types in its own repository
 - [x] Refactored the operations
 - [ ] Improve consistency of terminology: Rather say Structure instead of Operation. Then we would have types & structures.
 - [ ] All types/connectors should have a version parameter, that can be used to check if libraries are compatible.
