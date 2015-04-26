@@ -13,8 +13,9 @@ You can perform shared editing on arbitrary shared data types. These types are i
 * [y-text](https://github.com/y-js/y-text) - Collaborate on text. You can create a two way binding to textareas, input elements, or HTML elements (e.g. *h1*, or *p*).
 * [y-richtext](https://github.com/y-js/y-richtext) - Collaborate on rich text. You can create a two way binding to several editors.
 
-## Connector
+## Connectors
 A Connector is a interface that defines how your peers connect with each other. Since Yjs supports P2P message propagation, you can use arbitrary communication protocols to implement the Connector interface. Learn in [[this wiki page|Custom Connectors]] how to implement your own connector. We know of the following Connectors:
 * [y-xmpp](https://github.com/y-js/y-xmpp) - Propagate updates in a XMPP multi-user-chat room ([XEP-0045](http://xmpp.org/extensions/xep-0045.html))
 * [y-webrtc](https://github.com/y-js/y-webrtc) - Propagate updates Browser2Browser via WebRTC
 * [y-test](https://github.com/y-js/y-test) - A Connector for testing purposes. It is designed to simulate delays that happen in worst case scenarios.
+
