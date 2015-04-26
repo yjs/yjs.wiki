@@ -1,6 +1,7 @@
 
 ##Current Release (0.5)
 
+- [x] Support for custom types
 - [x] Publish all existing types in its own repository
 - [x] Refactored the operations
 - [ ] Improve consistency of terminology: Rather say Structure instead of Operation. Then we would have types & structures.
