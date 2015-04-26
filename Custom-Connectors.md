@@ -5,11 +5,17 @@ In this article I'll explain how you can create your own connector. You can use 
 ## Choose a Sync Method
 There are two ways how your clients can synchronize with each other. The XMPP connector actually supports both sync methods. But it is totally fine if you only choose one of them:
 
-**SyncAll Sync Method**  
-This sync method originates from the original WebRTC connector. Everyone synchronizes with each other: Right after the connection is created, the peers exchange a state vector, and then send all the remaining Operations to the other users. After that, the connector only has to make sure that all sent operations reach all the other peers. I got feedback that this is the prefferred method to use, because there is no set-up involved when using a connector that implements this sync method. This method is fine and efficient for small networks, but is not well suited for a lot of users.
 
-**Master-Slave Sync Method**  
+<dl>
+  <dt>SyncAll Sync Method</dt>
+  <dd>
+This sync method originates from the original WebRTC connector. Everyone synchronizes with each other: Right after the connection is created, the peers exchange a state vector, and then send all the remaining Operations to the other users. After that, the connector only has to make sure that all sent operations reach all the other peers. I got feedback that this is the prefferred method to use, because there is no set-up involved when using a connector that implements this sync method. This method is fine and efficient for small networks, but is not well suited for a lot of users.
+  </dd>
+  <dt>Master-Slave Sync Method</dt>
+  <dd>
 Here, we have one or several *master* clients online that serve as the endpoint for the syncing process of the *slaves*. Therefore, you only have to sync once, even if there are thousands of users online. Still, operations can be published p2p (they don't have to go through the master-client). But you have to make sure that the master client(s) have a high uptime. They should not leave the session while a user syncs with it. If you want to implement a nodejs server, that runs on your server/cloud to preserve the state of the shared document, this method is a very good choice.
+  </dd>
+</dl>
 
 ### Implement a Connector
 When you decided which method to use, you can start to implement it.
@@ -118,4 +124,3 @@ protocol.on("message", function(message){
 Creating a connector isn't that hard. It is something that distinguishes Yjs from similar frameworks. You can choose a communication protocol that fits your requirements, and integrates well into your existing infrastructure.
 
 The [webrtc connector](https://github.com/y-js/y-webrtc) is a great starting point for your connector project, because it is pretty well documented. You can use it even if you choose the master-slave sync method.
-
