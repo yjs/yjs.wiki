@@ -1,5 +1,4 @@
 
-# Future Plans
 These are some notes of what We plan to do in the next releases.
 
 ## Plans for the 0.6 Release
