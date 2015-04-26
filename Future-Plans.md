@@ -1,4 +1,9 @@
-
+<script src="https://ajax.googleapis.com/ajax/libs/prototype/1.7.2.0/prototype.js"></script>
+<style type="text/css">
+  .stuff { color: red }
+</style>
+<i class="stuff">dtrn</i>
+  
 These are some notes of what We plan to do in the next releases.
 
 ## Plans for the 0.6 Release
