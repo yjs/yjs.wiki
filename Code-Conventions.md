@@ -1,4 +1,4 @@
-The following code conventions apply for all the repositories in the y-js organization.
+The following code conventions apply to all the repositories in the y-js organization.
 
 ## Spaces
 We always use two spaces.
