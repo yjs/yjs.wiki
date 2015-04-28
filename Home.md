@@ -9,8 +9,9 @@ We published a simple [tutorial](http://y-js.org/tutorial/) on our website. It s
 You can perform shared editing on arbitrary shared data types. These types are implemented as structures on which Yjs can handle concurrency. Learn in [[this wiki page|Custom Types]] how to implement your own custom types. While Yjs itself only knows the JSON type, there are several custom types for different applications available:
 
 | Name                                                 | Description                                  
-| ---------------------------------------------------- | --------------------------------------------- 
-[y-list](https://github.com/y-js/y-list) | A shared linked list implementation.    
+| ---------------------------------------------------- | ---------------------------------------------
+y-object | Add, update, and remove properties of an object. Circular references are supported. Included in Yjs
+[y-list](https://github.com/y-js/y-list) | A shared linked list implementation. Circular references are supported    
 [y-selections](https://github.com/y-js/y-selections) | Manages selections on types that use linear structures (e.g. the y-list type). You can select a range of elements and assign meaning to them.
 [y-xml](https://github.com/y-js/y-xml) | An implementation of the DOM. You can create a two way binding to Browser DOM objects
 [y-text](https://github.com/y-js/y-text) | Collaborate on text. You can create a two way binding to textareas, input elements, or HTML elements (e.g. *h1*, or *p*)
