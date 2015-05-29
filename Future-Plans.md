@@ -1,15 +1,4 @@
 
-##Current Release (0.5)
-
-- [x] Support for custom types
-- [x] Publish all existing types in its own repository
-- [x] Refactored the operations
-- [ ] Improve consistency of terminology: Rather say Structure instead of Operation. Then we would have types & structures.
-- [ ] All types/connectors should have a version parameter, that can be used to check if libraries are compatible.
-- [ ] Improve documentation.
-- [ ] Release on Bower / NPM
-- [ ] Remove build folders
-
 
 ## Plans for the 0.6 Release
 * Enable you to store operations in a database
