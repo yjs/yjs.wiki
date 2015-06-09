@@ -125,4 +125,4 @@ Creating a connector isn't that hard. It is something that distinguishes Yjs fro
 
 The [webrtc connector](https://github.com/y-js/y-webrtc) is a great starting point for your connector project, because it is pretty well documented. You can use it even if you choose the master-slave sync method. 
 
-Furthermore, if you are a fan of AngularJs, you may want to check out @cphyc's [gist](https://gist.github.com/cphyc/03f153ebf4ccf265805e.js) on how to implement Yjs, and an EasyRTC connector as an AngularJs module.
+Furthermore, if you are a fan of AngularJs, you may want to check out @cphyc's [gist](https://gist.github.com/cphyc/03f153ebf4ccf265805e) on how to implement Yjs, and an EasyRTC connector as an AngularJs module.
