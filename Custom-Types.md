@@ -1,4 +1,4 @@
-Note: This documentation only applies to Yjs 0.5. It is hard to update these docs on a regular basis, so please feel free to contact [me](yjs@dbis.rwth-aachen.de) if you want to implement a custom type.
+*Note: This documentation only applies to Yjs 0.5. It is hard to update these docs on a regular basis, so please feel free to contact [me](yjs@dbis.rwth-aachen.de) if you want to implement a custom type.*
 
 In the past, OT friends put a lot of effort in creating a library of operation types for different types of data. The [ottypes](https://github.com/ottypes) organization holds repositories for JSON, Text, and Rich Text, that can be used by any compatible OT engine (e.g. ShareJs, or OTjs). This is a step in the right direction to make shared editing more applicable in different scenarios. But, as nearly 30 years of research show, implementing OT operations that really fit your needs is very complex and error prone.
 
