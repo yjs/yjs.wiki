@@ -1,3 +1,5 @@
+*Note: these docs may be outdated. Please feel free to contact [us](yjs@dbis.rwth-aachen.de) if you need help.*
+
 If you want to integrate Yjs in you existing project, you most likely already set up some infrastructure to communicate with your clients. Maybe you have a paid plan at [pusher](https://pusher.com/), or you are really into [Socket.io](http://socket.io), or you rather want to use [Matrix](http://matrix.org/) as an underlying communication protocol. You can build your own connector! It's easy!
 
 In this article I'll explain how you can create your own connector. You can use _any_ communication protocol - whether it is P2P based, federated, or client-server.
